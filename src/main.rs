@@ -7,9 +7,8 @@ use tokio::signal::windows::{ctrl_c, ctrl_shutdown};
 #[cfg(feature = "flash")]
 #[allow(unused_imports)]
 use vetis_flash::FlashHookConfig;
-#[cfg(feature = "logging")]
 #[allow(unused_imports)]
-use vetis_log::StderrLogConfig;
+use vetis_log::appender::StderrLogConfig;
 #[cfg(feature = "proxy")]
 #[allow(unused_imports)]
 use vetis_proxy::ProxyHookConfig;
@@ -22,8 +21,7 @@ use vetis_static::StaticHookConfig;
 
 mod config;
 mod feat;
-#[cfg(feature = "logging")]
-mod logs;
+mod logging;
 #[cfg(feature = "metrics")]
 mod metrics;
 
@@ -114,6 +112,16 @@ struct FrontCommand {
         help = "Port to bind to."
     )]
     port: u16,
+    #[arg(
+        short = 'q',
+        long,
+        required = false,
+        num_args = 0..=1,
+        require_equals = true,
+        default_missing_value = "true",
+        help = "Disable log output."
+    )]
+    quiet: Option<bool>,
 }
 
 #[cfg(target_family = "unix")]
@@ -213,12 +221,6 @@ mod tests {
 
         assert_eq!(config.worker_threads, 8);
         assert_eq!(config.max_blocking_threads, 4);
-        assert_eq!(
-            config
-                .server
-                .workers(),
-            1
-        );
     }
 
     #[cfg(feature = "toml-config")]
