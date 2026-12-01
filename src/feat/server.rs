@@ -1,10 +1,9 @@
-#[cfg(feature = "logging")]
-use crate::logs;
+use crate::logging;
 use crate::{StartCommand, config::parse_file, run_in_background, run_in_foreground};
-use log::{error, info};
 use serde::Deserialize;
 use std::error::Error;
 use std::{fs::read_to_string, path::Path, time::Duration};
+use tracing::{error, info};
 use vetis::VetisServer;
 use vetis_tokio::{ServerConfig, Vetis};
 
@@ -16,9 +15,9 @@ pub struct VetisConfig {
 }
 
 async fn run(server_config: ServerConfig, deamon: bool) -> Result<(), Box<dyn Error>> {
-    let mut server = Vetis::from_config(server_config).await?;
+    let mut server = Vetis::from_config(server_config);
     if let Err(e) = server.start().await {
-        error!(target: "vetis", "Failed to start server: {}", e);
+        error!("Failed to start server: {}", e);
     }
 
     if deamon {
@@ -27,8 +26,7 @@ async fn run(server_config: ServerConfig, deamon: bool) -> Result<(), Box<dyn Er
         run_in_foreground().await?
     }
 
-    println!("");
-    info!(target: "vetis", "Stopping server...");
+    info!("\nStopping server...");
 
     server
         .stop()
@@ -37,7 +35,7 @@ async fn run(server_config: ServerConfig, deamon: bool) -> Result<(), Box<dyn Er
     // Give 1 ms for cleanup
     tokio::time::sleep(Duration::from_millis(1)).await;
 
-    info!(target: "vetis", "Server stopped successfully!");
+    info!("Server stopped successfully!");
 
     Ok(())
 }
@@ -49,10 +47,9 @@ pub(crate) fn start(cmd: StartCommand) -> Result<(), Box<dyn Error>> {
             if let Ok(file) = file {
                 let config = parse_file(&file);
                 if let Ok(config) = config {
-                    #[cfg(feature = "logging")]
-                    logs::init_logs(&config);
+                    logging::init(&config.server)?;
                     #[cfg(feature = "metrics")]
-                    metrics::init_metrics();
+                    metrics::init();
 
                     let rt = tokio::runtime::Builder::new_multi_thread()
                         .enable_all()
@@ -61,7 +58,7 @@ pub(crate) fn start(cmd: StartCommand) -> Result<(), Box<dyn Error>> {
                         .build()?;
                     rt.block_on(async { run(config.server, cmd.deamon).await })?;
                 } else {
-                    eprintln!(
+                    error!(
                         "Failed to start server: {}",
                         config
                             .err()
@@ -69,13 +66,13 @@ pub(crate) fn start(cmd: StartCommand) -> Result<(), Box<dyn Error>> {
                     );
                 }
             } else {
-                eprintln!("Failed to start server: {}", config);
+                error!("Failed to start server: {}", config);
             }
         } else {
-            eprintln!("Failed to start server: Config file does not exist: {}", config);
+            error!("Failed to start server: Config file does not exist: {}", config);
         }
     } else {
-        eprintln!("Failed to start server: No config file specified");
+        error!("Failed to start server: No config file specified");
     }
 
     Ok(())

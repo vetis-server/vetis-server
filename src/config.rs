@@ -8,15 +8,15 @@ pub(super) fn parse_file(file_contents: &str) -> Result<VetisConfig, Box<dyn std
 
     let mut resolved_files = HashMap::new();
     let includes_regex = regex!(r"\$\(include_file\s*=\s*(.*)\)");
-    let mut matches = includes_regex.captures_iter(file_contents);
-    while let Some(matches) = matches.next() {
-        let (full, [file_path]) = matches.extract();
+    let matches = includes_regex.captures_iter(file_contents);
+    for amatch in matches {
+        let (full, [file_path]) = amatch.extract();
         match read_to_string(file_path) {
             Ok(file_contents) => {
                 resolved_files.insert(full, file_contents);
             }
             Err(e) => {
-                panic!("Could not include file: {}", e.to_string());
+                panic!("Could not include file: {}", e);
             }
         }
     }
@@ -28,9 +28,9 @@ pub(super) fn parse_file(file_contents: &str) -> Result<VetisConfig, Box<dyn std
 
     let mut resolved_vars = HashMap::new();
     let env_vars = regex!("\\$\\(([a-zA-Z_]*):{0,1}([\\\"\\\']{0,1}.*[\\\"\\\']{0,1})\\)");
-    let mut matches = env_vars.captures_iter(&file_contents);
-    while let Some(matches) = matches.next() {
-        let (full, [name, default]) = matches.extract();
+    let matches = env_vars.captures_iter(&file_contents);
+    for amatch in matches {
+        let (full, [name, default]) = amatch.extract();
         let value = match std::env::var_os(name) {
             Some(var_value) => {
                 format!("{:?}", var_value)

@@ -1,20 +1,25 @@
+use crate::{FrontCommand, run_in_foreground};
 use std::{error::Error, net::Ipv4Addr, time::Duration};
-
-use log::{error, info};
-use vetis::{VetisServer as _, host::HostConfig, log::LogConfig};
-use vetis_log::StdoutLogConfig;
+use tracing::{error, info};
+use tracing_subscriber::{
+    EnvFilter,
+    fmt::{self},
+    layer::SubscriberExt,
+    util::SubscriberInitExt,
+};
+use vetis::{VetisServer as _, host::HostConfig};
 use vetis_static::StaticHookConfig;
 use vetis_tokio::Vetis;
 
-use crate::{FrontCommand, run_in_foreground};
+pub async fn init_server(root: &str, port: u16, quiet: bool) -> Result<Vetis, Box<dyn Error>> {
+    let stdout_layer = fmt::layer().compact();
 
-pub async fn init_server(root: &str, port: u16) -> Result<Vetis, Box<dyn Error>> {
-    let log_config = StdoutLogConfig::builder()
-        .log_level(log::Level::Info)
-        .build();
-    logforth::starter_log::builder()
-        .dispatch(|d| log_config.into_builder("vetis", d))
-        .apply();
+    if !quiet {
+        tracing_subscriber::registry()
+            .with(EnvFilter::new("INFO"))
+            .with(stdout_layer)
+            .init();
+    }
 
     let host_config = HostConfig::builder()
         .hostname("localhost")
@@ -36,15 +41,20 @@ pub async fn init_server(root: &str, port: u16) -> Result<Vetis, Box<dyn Error>>
 }
 
 pub async fn run(cmd: FrontCommand) -> Result<(), Box<dyn Error>> {
-    let mut server = init_server(&cmd.root, cmd.port).await?;
+    let mut server = init_server(
+        &cmd.root,
+        cmd.port,
+        cmd.quiet
+            .unwrap_or(false),
+    )
+    .await?;
     if let Err(e) = server.start().await {
-        error!(target: "vetis", "Failed to start server: {}", e);
+        error!("Failed to start server: {}", e);
     }
 
     run_in_foreground().await?;
 
-    println!("");
-    info!(target: "vetis", "Stopping server...");
+    info!("\nStopping server...");
 
     server
         .stop()
@@ -53,7 +63,7 @@ pub async fn run(cmd: FrontCommand) -> Result<(), Box<dyn Error>> {
     // Give 1 ms for cleanup
     tokio::time::sleep(Duration::from_millis(1)).await;
 
-    info!(target: "vetis", "Server stopped successfully!");
+    info!("Server stopped successfully!");
 
     Ok(())
 }
