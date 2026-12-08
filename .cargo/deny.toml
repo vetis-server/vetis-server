@@ -6,11 +6,12 @@ allow = [
     "Zlib",
     "ISC",
     "BSL-1.0",
+    "BSD-2-Clause",
     "BSD-3-Clause",
-    "MPL-2.0",
     "CC0-1.0",
+    "MPL-2.0",
     "CDLA-Permissive-2.0"
 ]
 
 [advisories]
-ignore = ["RUSTSEC-2026-0249", "RUSTSEC-2024-0449"]
+ignore = ["RUSTSEC-2026-0385"]

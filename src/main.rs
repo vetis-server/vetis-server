@@ -1,9 +1,26 @@
 use clap::{Args, Parser, Subcommand};
+#[cfg(feature = "mimalloc")]
+use mimalloc::MiMalloc;
 use std::error::Error;
 #[cfg(target_family = "unix")]
 use tokio::signal::unix::{SignalKind, signal};
 #[cfg(target_family = "windows")]
 use tokio::signal::windows::{ctrl_c, ctrl_shutdown};
+#[cfg(feature = "auth")]
+#[allow(unused_imports)]
+use vetis_auth::basic::BasicAuthHookConfig;
+#[cfg(feature = "cache")]
+#[allow(unused_imports)]
+use vetis_cache::provider::FilesytemCacheBackendConfig;
+#[cfg(feature = "cache")]
+#[allow(unused_imports)]
+use vetis_cache::provider::MokaCacheBackendConfig;
+#[cfg(feature = "dns")]
+#[allow(unused_imports)]
+use vetis_dns::HookConfig as DnsHookConfig;
+#[cfg(feature = "encode")]
+#[allow(unused_imports)]
+use vetis_encode::EncodeHookConfig;
 #[cfg(feature = "flash")]
 #[allow(unused_imports)]
 use vetis_flash::FlashHookConfig;
@@ -12,12 +29,22 @@ use vetis_log::appender::StderrLogConfig;
 #[cfg(feature = "proxy")]
 #[allow(unused_imports)]
 use vetis_proxy::ProxyHookConfig;
+#[cfg(feature = "redir")]
+#[allow(unused_imports)]
+use vetis_redir::RedirHookConfig;
 #[cfg(feature = "rev-proxy")]
 #[allow(unused_imports)]
 use vetis_rev_proxy::ReverseProxyHookConfig;
+#[cfg(feature = "rewrite")]
+#[allow(unused_imports)]
+use vetis_rewrite::query::HookConfig as QueryHookConfig;
 #[cfg(feature = "static")]
 #[allow(unused_imports)]
 use vetis_static::StaticHookConfig;
+
+#[cfg(feature = "mimalloc")]
+#[global_allocator]
+static GLOBAL: MiMalloc = MiMalloc;
 
 mod config;
 mod feat;
