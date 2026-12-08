@@ -59,9 +59,9 @@ dependencies = [
 
 [[package]]
 name = "anstyle"
-version = "1.0.14"
+version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
 
 [[package]]
 name = "anstyle-parse"
@@ -677,7 +677,7 @@ dependencies = [
  "anstream",
  "anstyle",
  "env_filter",
- "jiff",
+ "jiff 0.2.38",
  "log",
 ]
 
@@ -753,7 +753,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93068a3b283ff0fbce91e7679b6616c8bc2d39c28cffb509a8518eaa0f14e44e"
 dependencies = [
  "cfg-if",
- "jiff",
+ "jiff 0.2.38",
  "nix",
  "windows-targets 0.53.5",
 ]
@@ -1335,9 +1335,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b2b005715dcbeb0089a3c0dab99f2ff1cc3b2525323552703d648585d342a383"
 dependencies = [
  "defmt",
- "jiff-core",
- "jiff-static",
- "jiff-tzdb-platform",
+ "jiff-core 0.1.1",
+ "jiff-static 0.2.38",
+ "jiff-tzdb-platform 0.1.3",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+dependencies = [
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
+ "jiff-tzdb-platform 1.0.0",
  "log",
  "portable-atomic",
  "portable-atomic-util",
@@ -1356,15 +1372,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "jiff-core"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+dependencies = [
+ "log",
+]
+
+[[package]]
 name = "jiff-static"
 version = "0.2.38"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cc9817253cf7c7ee4684451bd327e88d6f3658014e54a29198625590650695c"
 dependencies = [
- "jiff-core",
+ "jiff-core 0.1.1",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+dependencies = [
+ "jiff-core 1.1.0",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
 ]
 
 [[package]]
@@ -1374,12 +1411,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fa8377070c6bae868759445e5a77f66d84f0b72f3a054bfb00e6d038b8282da7"
 
 [[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
 name = "jiff-tzdb-platform"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "875a5a69ac2bab1a891711cf5eccbec1ce0341ea805560dcd90b7a2e925132e8"
 dependencies = [
- "jiff-tzdb",
+ "jiff-tzdb 0.1.9",
+]
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
+dependencies = [
+ "jiff-tzdb 1.0.0",
 ]
 
 [[package]]
@@ -1448,9 +1500,9 @@ dependencies = [
 
 [[package]]
 name = "log"
-version = "0.4.34"
+version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 dependencies = [
  "serde_core",
 ]
@@ -1461,14 +1513,26 @@ version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "522000d3921e4b089de59204d2d3ca8792cd53f8ce5a54b5ac8b9a6e867259f0"
 dependencies = [
- "log",
- "logforth-append-file",
+ "logforth-append-file 0.4.0",
  "logforth-append-syslog",
- "logforth-bridge-log",
- "logforth-core",
+ "logforth-bridge-log 0.4.1",
+ "logforth-core 0.4.0",
+ "logforth-layout-text 0.4.0",
+]
+
+[[package]]
+name = "logforth"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84388b5003bd48b511b8efe7f6a9db1be353f38f5bb38dbf7a1bd933462a4848"
+dependencies = [
+ "log",
+ "logforth-append-file 0.6.0",
+ "logforth-bridge-log 0.6.0",
+ "logforth-core 0.6.0",
  "logforth-filter-rustlog",
  "logforth-layout-json",
- "logforth-layout-text",
+ "logforth-layout-text 0.6.0",
 ]
 
 [[package]]
@@ -1477,8 +1541,18 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "80f4ed78a03a30c12285135d98330f0f5d53cb0019bd1ac6d66863dae72d8d52"
 dependencies = [
- "jiff",
- "logforth-core",
+ "jiff 0.2.38",
+ "logforth-core 0.4.0",
+]
+
+[[package]]
+name = "logforth-append-file"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d5ff7ed42b224eea18d253b38db2cb778332a03cb753d2c332ff86fb1757d0d"
+dependencies = [
+ "jiff 1.1.0",
+ "logforth-core 0.6.0",
 ]
 
 [[package]]
@@ -1488,7 +1562,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b355fb9cf015478becb1f9753560032f7f93aecb7498b87c0b7bc87d928777a8"
 dependencies = [
  "fasyslog",
- "logforth-core",
+ "logforth-core 0.4.0",
 ]
 
 [[package]]
@@ -1498,7 +1572,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9c7224c78547e542572ae4d1f787f96c4395a4c3f24513bf221bd8e49888f610"
 dependencies = [
  "log",
- "logforth-core",
+ "logforth-core 0.4.0",
+]
+
+[[package]]
+name = "logforth-bridge-log"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b8a3a91043a648e1c959627decb6f387933730fb84f20aee5d1846399b58af4"
+dependencies = [
+ "log",
+ "logforth-core 0.6.0",
 ]
 
 [[package]]
@@ -1508,26 +1592,34 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "400ba5305e0cb6819efa6c2c503020562eb5b47fd53c91c935be55af1ffd374e"
 dependencies = [
  "anyhow",
+]
+
+[[package]]
+name = "logforth-core"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dd151c510a50593c315d8b0d383b17841db61d5fff9cd3595e240921be90eb00"
+dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "logforth-filter-rustlog"
-version = "0.4.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e8431cfa1d3eeca479c363651320a66c7003350528f678b30e8c1474fb0d802"
+checksum = "faf3cb804a8f30f5c6466e1a3b59c1ff9871c4882ac7d8dd1023091898a3a4bc"
 dependencies = [
- "logforth-core",
+ "logforth-core 0.6.0",
 ]
 
 [[package]]
 name = "logforth-layout-json"
-version = "0.4.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d86a105f8f32151ca1e0a6d4097d478badb02d5715239ba0fa431a188a5d966"
+checksum = "795fe6628a1ddac0ce071f1d099992e523a4af455b644de0ab205d8214849c7c"
 dependencies = [
- "jiff",
- "logforth-core",
+ "jiff 1.1.0",
+ "logforth-core 0.6.0",
  "serde",
  "serde_json",
 ]
@@ -1539,8 +1631,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4eafe007ac55293d807e8c7f5a23002e2518d32e476e195443cde23e7845416a"
 dependencies = [
  "colored",
- "jiff",
- "logforth-core",
+ "jiff 0.2.38",
+ "logforth-core 0.4.0",
+]
+
+[[package]]
+name = "logforth-layout-text"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d270a69e5027f32ad985f623036861f3a650a0ec6abb5cb7edd73817f5791a2"
+dependencies = [
+ "anstyle",
+ "jiff 1.1.0",
+ "logforth-core 0.6.0",
 ]
 
 [[package]]
@@ -2522,9 +2625,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -3140,7 +3243,7 @@ dependencies = [
  "hyper",
  "hyper-body-utils",
  "log",
- "logforth-core",
+ "logforth-core 0.4.0",
  "papaya",
  "patricia_tree",
  "rand 0.10.3",
@@ -3180,10 +3283,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f7deb1055726cb8a18399f05fbb618483556c9094697fed9d6fa4fb06dede6f0"
 dependencies = [
  "colored",
- "jiff",
+ "jiff 0.2.38",
  "log",
- "logforth",
- "logforth-core",
+ "logforth 0.30.1",
+ "logforth-core 0.4.0",
  "serde",
  "typetag",
  "vetis",
@@ -3271,7 +3374,7 @@ dependencies = [
  "deboa",
  "deboa-tokio",
  "log",
- "logforth",
+ "logforth 0.32.0",
  "mimalloc",
  "predicates",
  "regex",
