@@ -1,4 +1,4 @@
-use crate::{FrontCommand, run_in_foreground};
+use crate::{FrontArgs, run_in_foreground};
 use std::{error::Error, net::Ipv4Addr, time::Duration};
 use tracing::{error, info};
 use tracing_subscriber::{
@@ -11,7 +11,7 @@ use vetis::{VetisServer as _, host::HostConfig};
 use vetis_static::StaticHookConfig;
 use vetis_tokio::Vetis;
 
-pub async fn init_server(root: &str, port: u16, quiet: bool) -> Result<Vetis, Box<dyn Error>> {
+async fn init_server(root: &str, port: u16, quiet: bool) -> Result<Vetis, Box<dyn Error>> {
     let stdout_layer = fmt::layer().compact();
 
     if !quiet {
@@ -40,7 +40,7 @@ pub async fn init_server(root: &str, port: u16, quiet: bool) -> Result<Vetis, Bo
     Ok(server)
 }
 
-pub async fn run(cmd: FrontCommand) -> Result<(), Box<dyn Error>> {
+async fn start(cmd: FrontArgs) -> Result<(), Box<dyn Error>> {
     let mut server = init_server(
         &cmd.root,
         cmd.port,
@@ -48,13 +48,16 @@ pub async fn run(cmd: FrontCommand) -> Result<(), Box<dyn Error>> {
             .unwrap_or(false),
     )
     .await?;
+
+    info!(target: "server", "Starting server...");
+
     if let Err(e) = server.start().await {
-        error!("Failed to start server: {}", e);
+        error!(target: "server", "Failed to start server: {}", e);
     }
 
     run_in_foreground().await?;
 
-    info!("\nStopping server...");
+    info!(target: "server", "Stopping server...");
 
     server
         .stop()
@@ -63,16 +66,16 @@ pub async fn run(cmd: FrontCommand) -> Result<(), Box<dyn Error>> {
     // Give 1 ms for cleanup
     tokio::time::sleep(Duration::from_millis(1)).await;
 
-    info!("Server stopped successfully!");
+    info!(target: "server", "Server stopped successfully!");
 
     Ok(())
 }
 
-pub fn serve(cmd: FrontCommand) -> Result<(), Box<dyn Error>> {
+pub fn run(cmd: FrontArgs) -> Result<(), Box<dyn Error>> {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
-    rt.block_on(async { run(cmd).await })?;
+    rt.block_on(async { start(cmd).await })?;
 
     Ok(())
 }

@@ -89,7 +89,6 @@ tokio = { version = "1.54.1", features = [
   "windows-sys",
 ], default-features = false }
 tracing = { version = "0.1.44" }
-tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", features = [
   "env-filter",
   "registry",
@@ -125,7 +124,6 @@ vetis-static = { path = "../vetis-static", optional = true, features = [
   "runtime-tokio",
 ] }
 vetis-tokio = { path = "../vetis-tokio" }
-dashmap = "6.2.1"
 
 [dev-dependencies]
 assert_cmd = "2.2.2"
