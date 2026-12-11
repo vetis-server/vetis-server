@@ -17,7 +17,7 @@ use vetis_cache::provider::FilesytemCacheBackendConfig;
 use vetis_cache::provider::MokaCacheBackendConfig;
 #[cfg(feature = "dns")]
 #[allow(unused_imports)]
-use vetis_dns::HookConfig as DnsHookConfig;
+use vetis_dns::DnsHookConfig;
 #[cfg(feature = "encode")]
 #[allow(unused_imports)]
 use vetis_encode::EncodeHookConfig;
@@ -270,8 +270,10 @@ mod tests {
             .duration_since(SystemTime::UNIX_EPOCH)
             .expect("system clock must be after the Unix epoch")
             .as_nanos();
-        let path = std::env::temp_dir()
-            .join(format!("vetis-server-test-{}-{timestamp}-{id}.conf", std::process::id()));
+        let path = std::env::temp_dir().join(format!(
+            "vetis-server-test-{}-{timestamp}-{id}.conf",
+            std::process::id()
+        ));
         fs::write(&path, contents).expect("temporary config file should be writable");
         path
     }
@@ -300,12 +302,7 @@ mod tests {
 
         assert_eq!(config.worker_threads, 8);
         assert_eq!(config.max_blocking_threads, 4);
-        assert_eq!(
-            config
-                .server
-                .workers(),
-            1
-        );
+        assert_eq!(config.server.workers(), 1);
     }
 
     #[cfg(any(feature = "yaml-config", feature = "toml-config"))]

@@ -30,9 +30,7 @@ async fn start(server_config: ServerConfig, deamon: bool) -> Result<(), Box<dyn 
 
     info!(target: "server", "Stopping server...");
 
-    server
-        .stop()
-        .await?;
+    server.stop().await?;
 
     // Give 1 ms for cleanup
     tokio::time::sleep(Duration::from_millis(1)).await;
@@ -100,7 +98,10 @@ pub(crate) fn validate(cmd: ValidateArgs) -> Result<(), Box<dyn Error>> {
                 println!("Failed to validate configuration: {}", config);
             }
         } else {
-            println!("Failed to validate configuration: Config file does not exist: {}", config);
+            println!(
+                "Failed to validate configuration: Config file does not exist: {}",
+                config
+            );
         }
     } else {
         println!("Failed to validate configuration: No config file specified");

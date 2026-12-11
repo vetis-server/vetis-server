@@ -34,20 +34,12 @@ async fn init_server(root: &str, port: u16, quiet: bool) -> Result<Vetis, Box<dy
         )
         .build()?;
 
-    let server = Vetis::builder()
-        .add_host(host_config)
-        .build();
+    let server = Vetis::builder().add_host(host_config).build();
     Ok(server)
 }
 
 async fn start(cmd: FrontArgs) -> Result<(), Box<dyn Error>> {
-    let mut server = init_server(
-        &cmd.root,
-        cmd.port,
-        cmd.quiet
-            .unwrap_or(false),
-    )
-    .await?;
+    let mut server = init_server(&cmd.root, cmd.port, cmd.quiet.unwrap_or(false)).await?;
 
     info!(target: "server", "Starting server...");
 
@@ -59,9 +51,7 @@ async fn start(cmd: FrontArgs) -> Result<(), Box<dyn Error>> {
 
     info!(target: "server", "Stopping server...");
 
-    server
-        .stop()
-        .await?;
+    server.stop().await?;
 
     // Give 1 ms for cleanup
     tokio::time::sleep(Duration::from_millis(1)).await;

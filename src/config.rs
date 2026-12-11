@@ -21,9 +21,7 @@ pub(super) fn parse_file(file_contents: &str) -> Result<VetisConfig, Box<dyn std
         }
     }
     let file_contents = includes_regex.replace_all(file_contents, |caps: &Captures| {
-        resolved_files
-            .get(&caps[0])
-            .unwrap_or(&empty)
+        resolved_files.get(&caps[0]).unwrap_or(&empty)
     });
 
     let mut resolved_vars = HashMap::new();
@@ -41,9 +39,7 @@ pub(super) fn parse_file(file_contents: &str) -> Result<VetisConfig, Box<dyn std
     }
 
     let file_contents = env_vars.replace_all(&file_contents, |caps: &Captures| {
-        resolved_vars
-            .get(&caps[0])
-            .unwrap_or(&empty)
+        resolved_vars.get(&caps[0]).unwrap_or(&empty)
     });
 
     #[cfg(all(feature = "yaml-config", feature = "toml-config"))]
