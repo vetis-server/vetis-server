@@ -11,7 +11,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true    
+  cancel-in-progress: true
 
 env:
   CARGO_TERM_COLOR: always
@@ -25,13 +25,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
     - name: Cache Rust dependencies
-      uses: Swatinem/rust-cache@v2
+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
     - name: Install nextest
-      uses: taiki-e/install-action@nextest
+      uses: taiki-e/install-action@51c268ee29348c1f87ff4ce6500d09caad05a999
 
     - name: Run all tests
       run: |
@@ -54,7 +54,7 @@ jobs:
           - os-name: Linux-aarch64
             runs-on: ubuntu-24.04-arm
             target: aarch64-unknown-linux-musl
-            skip-tests: true            
+            skip-tests: true
           - os-name: Linux-arm
             runs-on: ubuntu-24.04
             target: arm-unknown-linux-musleabi
@@ -98,10 +98,10 @@ jobs:
           - stable
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Cache Rust dependencies
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
 
       - name: Maybe install SSL packages
         run: sudo apt-get update --yes && sudo apt-get install --yes pkg-config openssl libssl-dev binutils
