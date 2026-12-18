@@ -2,7 +2,6 @@ worker_threads: 12
 max_blocking_threads: 6
 
 server:
-  workers: 1
   log:
     dest: "stdout"
     log_level: $(VETIS_LOG_LEVEL:"INFO")
