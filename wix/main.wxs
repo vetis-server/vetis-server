@@ -123,9 +123,9 @@
                         <Component Id='binary0' Guid='*'>
                             <File
                                 Id='exe0'
-                                Name='vetis-server.exe'
+                                Name='vetis.exe'
                                 DiskId='1'
-                                Source='$(var.CargoTargetBinDir)\vetis-server.exe'
+                                Source='$(var.CargoTargetBinDir)\vetis.exe'
                                 KeyPath='yes'/>
                         </Component>
                     </Directory>
