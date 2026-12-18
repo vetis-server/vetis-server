@@ -11,7 +11,7 @@ use tokio::signal::windows::{ctrl_c, ctrl_shutdown};
 use vetis_auth::basic::BasicAuthHookConfig;
 #[cfg(feature = "cache")]
 #[allow(unused_imports)]
-use vetis_cache::provider::FilesytemCacheBackendConfig;
+use vetis_cache::provider::FilesystemCacheBackendConfig;
 #[cfg(feature = "cache")]
 #[allow(unused_imports)]
 use vetis_cache::provider::MokaCacheBackendConfig;
